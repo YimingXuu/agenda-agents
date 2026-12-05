@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+.agenda/
+exports/
+token.json
+credentials.json
+.DS_Store
+.vscode/
+test_azure.py
+test_google.pydata/my_timetable.*
+data/my_timetable.*
+test_google.py
