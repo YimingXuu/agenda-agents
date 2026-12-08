@@ -87,7 +87,7 @@ You > Export my calendar to an .ics file.
    ▶ Calendar Agent
    🔧 Calendar Agent calls export_calendar_ics
 
-Calendar Agent: Your calendar has been exported successfully as an [`.ics` file](sandbox:/Users/yimingxu/Documents/KU_Leuven/Industrial%20%2A4/Element61/Assignment/update_08_12/agenda-agents%202/exports/calendar.ics).
+Calendar Agent: Your calendar has been exported successfully as an [`.ics` file](exports/calendar.ics).
 
 It contains **124 events** and can be imported into Google Calendar, iCloud, or Outlook.
 Bye!
