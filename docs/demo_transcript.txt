@@ -1,0 +1,93 @@
+Agenda Agents | backend: local-json | term starts 2026-12-14 (12 weeks)
+Commands: /events  list calendar overview | /export  write .ics | /reset  empty calendar | /help | /quit
+Try: "Import my schedule from data/sample_schedule.pdf"  then  "Move soccer practice from Wednesday to Tuesday"
+
+
+You > Please import my class schedule from data/sample_schedule.pdf
+   ▶ Concierge Agent
+   🔀 handoff: Concierge Agent → Parsing Agent
+   ▶ Parsing Agent
+   🔧 Parsing Agent calls extract_schedule_source
+   🔧 Parsing Agent calls stage_schedule
+   🔀 handoff: Parsing Agent → Conflict Evaluation Agent
+   ▶ Conflict Evaluation Agent
+   🔧 Conflict Evaluation Agent calls check_staged_events
+   🔀 handoff: Conflict Evaluation Agent → Calendar Agent
+   ▶ Calendar Agent
+   🔧 Calendar Agent calls commit_staged_events
+
+Calendar Agent: Imported your class schedule successfully.
+
+- **11 recurring event series**
+- **124 events created**
+- **Term:** 14 December 2026 – 7 March 2027
+- **Guest Lecture: AI in Industry:** Fridays, 14:00–16:00, weeks 3–6 only
+- **No conflicts or duplicate events detected**
+- Soccer Practice was imported as a personal activity
+
+Would you like me to export the calendar as an `.ics` file for Google Calendar, iCloud, or Outlook?
+
+You > Move soccer practice from Wednesday to Tuesday
+   ▶ Concierge Agent
+   🔀 handoff: Concierge Agent → Change Management Agent
+   ▶ Change Management Agent
+   🔧 Change Management Agent calls find_calendar_events
+   🔧 Change Management Agent calls propose_change
+   🔀 handoff: Change Management Agent → Conflict Evaluation Agent
+   ▶ Conflict Evaluation Agent
+   🔧 Conflict Evaluation Agent calls check_pending_change
+   🔀 handoff: Conflict Evaluation Agent → Resolution Agent
+   ▶ Resolution Agent
+   🔧 Resolution Agent calls suggest_alternative_slots
+   🔧 Resolution Agent calls suggest_blocker_moves
+
+Resolution Agent: Moving **Soccer Practice** to Tuesday at the same time would overlap with the university-set **Statistics Tutorial** (Tuesday 17:30–19:00). Here are alternatives:
+
+**A. Move Soccer Practice instead**
+1. Tuesday 19:30–21:00  
+2. Tuesday 15:30–17:00  
+3. Monday 18:00–19:30  
+4. Wednesday 17:30–19:00  
+5. Thursday 18:00–19:30  
+
+**B. Move the blocking event**
+- No personal-event alternatives are available. Statistics Tutorial is a university-set tutorial and has not been proposed for moving.
+
+Last resorts: keep Soccer Practice on Tuesday 18:00–19:30 and accept the overlap, or cancel the change.
+
+Please choose an option by number, or tell me to accept the overlap/cancel.
+
+You > I'll take the first option you suggested.
+   ▶ Resolution Agent
+   🔧 Resolution Agent calls revise_pending_change
+   🔀 handoff: Resolution Agent → Conflict Evaluation Agent
+   ▶ Conflict Evaluation Agent
+   🔧 Conflict Evaluation Agent calls check_pending_change
+   🔀 handoff: Conflict Evaluation Agent → Calendar Agent
+   ▶ Calendar Agent
+   🔧 Calendar Agent calls commit_pending_change
+
+Calendar Agent: Moved all **12 Soccer Practice events** from **Wednesdays 18:00–19:30** to **Tuesdays 19:30–21:00**.
+
+No conflicts or warnings were detected.
+
+You > What does my Tuesday look like in the first week?
+   ▶ Concierge Agent
+   🔧 Concierge Agent calls list_events
+
+Concierge Agent: Your **Tuesday in week 1 (15 December 2026)**:
+
+- **10:00–12:00** — Deep Learning (Lab), Lab C0.05
+- **17:30–19:00** — Statistics Tutorial, A1.15
+- **19:30–21:00** — Soccer Practice, Sports Hall
+
+You > Export my calendar to an .ics file.
+   ▶ Concierge Agent
+   🔀 handoff: Concierge Agent → Calendar Agent
+   ▶ Calendar Agent
+   🔧 Calendar Agent calls export_calendar_ics
+
+Calendar Agent: Your calendar has been exported successfully as an [`.ics` file](sandbox:/Users/yimingxu/Documents/KU_Leuven/Industrial%20%2A4/Element61/Assignment/update_08_12/agenda-agents%202/exports/calendar.ics).
+
+It contains **124 events** and can be imported into Google Calendar, iCloud, or Outlook.
+Bye!
