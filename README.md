@@ -5,7 +5,7 @@ into a digital calendar and keeps it up to date when things change.
 
 > Applied AI: Industrial Perspectives – *Anatomy of an Agent* (element61) – individual assignment.
 > Author: Yiming Xu 
-> Full technical documentation: [`docs/Technical_Documentation.docx`](docs/Technical_Documentation.docx)
+> Full technical documentation: docs/Technical_Documentation.pdf
 
 ```
 Student ─> Concierge ─┬─> Parsing ───────> Conflict Evaluation ─┬─> Calendar      (import)
