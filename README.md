@@ -4,7 +4,7 @@ A multi-agent system built with the **OpenAI Agents SDK** that turns a static cl
 into a digital calendar and keeps it up to date when things change.
 
 > Applied AI: Industrial Perspectives – *Anatomy of an Agent* (element61) – individual assignment.
-> Author: Yiming Xu (r1161986)
+> Author: Yiming Xu 
 > Full technical documentation: [`docs/Technical_Documentation.docx`](docs/Technical_Documentation.docx)
 
 ```
